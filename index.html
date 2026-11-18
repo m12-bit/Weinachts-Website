@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachtszauber</title>
+
+<style>
+:root {
+  --bg: #071b19;
+  --panel: #102a26;
+  --panel2: #163630;
+  --gold: #e8c77b;
+  --gold-light: #f6e5b5;
+  --text: #f5f0e4;
+  --muted: #b8c8bd;
+  --green: #4b8068;
+  --border: rgba(232,199,123,.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at top, #194238 0%, transparent 55%),
+    linear-gradient(145deg, #061412, #0a211d 55%, #071714);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 48px 20px 25px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 8vw, 66px);
+  font-weight: normal;
+  margin: 17px 0 10px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+main {
+  width: min(920px, 92%);
+  margin: auto;
+  padding-bottom: 60px;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(20,49,43,.97), rgba(11,34,30,.97));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 22px 0;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+.section-title {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: normal;
+  margin: 0 0 10px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.countdown {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 540px;
+  margin: 28px auto 12px;
+}
+
+.time-box {
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 18px 5px;
+}
+
+.time-number {
+  display: block;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 6vw, 43px);
+}
+
+.time-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button {
+  background: linear-gradient(135deg, #e8c77b, #c69d4f);
+  color: #14231c;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-button {
+  color: var(--gold-light);
+  background: rgba(232,199,123,.1);
+  border: 1px solid var(--border);
+}
+
+input {
+  width: 100%;
+  max-width: 360px;
+  background: #091f1b;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 15px;
+  margin: 8px 0 14px;
+  outline: none;
+}
+
+input:focus { border-color: var(--gold); }
+
+.quiz-question {
+  color: var(--gold-light);
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 22px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.answer {
+  background: rgba(255,255,255,.045);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-align: left;
+  line-height: 1.4;
+}
+
+.answer.selected {
+  background: rgba(232,199,123,.2);
+  border-color: var(--gold);
+}
+
+.answer.correct {
+  border-color: #70c69a;
+  background: rgba(60,150,100,.2);
+}
+
+.answer.wrong {
+  border-color: #d77b70;
+  background: rgba(180,70,60,.18);
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.progress {
+  height: 5px;
+  background: rgba(255,255,255,.1);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+.result {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.result-score {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 58px;
+  margin: 18px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 9px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+th {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+td:last-child, th:last-child { text-align: right; }
+
+.rank { color: var(--gold); width: 45px; }
+
+#leaderboardStatus {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.scratch-area {
+  max-width: 500px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.scratch-card {
+  position: relative;
+  height: 190px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8c77b, #c49a4e);
+  border: 2px solid #f4dfa7;
+  touch-action: none;
+}
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #14251c;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.scratch-message small {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.scratch-hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #82958a;
+  font-size: 12px;
+  padding: 15px 20px 35px;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  header { padding-top: 35px; }
+
+  .card {
+    padding: 21px 17px;
+    border-radius: 16px;
+  }
+
+  .countdown-grid { gap: 7px; }
+
+  .time-box { padding: 14px 3px; }
+
+  .answers { grid-template-columns: 1fr; }
+
+  .quiz-footer { align-items: stretch; }
+
+  .quiz-footer button { padding: 12px 14px; }
+
+  th, td {
+    padding: 11px 5px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Eine besondere Zeit des Jahres</div>
+  <h1>Weihnachtszauber</h1>
+  <p>Ein bisschen Weihnachtsfreude für dich.</p>
+</header>
+
+<main>
+
+  <!-- 1. COUNTDOWN -->
+  <section class="card countdown">
+    <div class="eyebrow">Das Fest rückt näher</div>
+    <h2 class="section-title" id="countdownHeading">Der Countdown läuft</h2>
+    <p class="description" id="countdownDescription">
+      Wie lange dauert es noch bis Weihnachten?
+    </p>
+
+    <div class="countdown-grid" id="countdownGrid">
+      <div class="time-box">
+        <span class="time-number" id="days">00</span>
+        <span class="time-label">Tage</span>
+      </div>
+      <div class="time-box">
+        <span class="time-number" id="hours">00</span>
+        <span class="time-label">Stunden</span>
+      </div>
+      <div class="time-box">
+        <span class="time-number" id="minutes">00</span>
+        <span class="time-label">Minuten</span>
+      </div>
+      <div class="time-box">
+        <span class="time-number" id="seconds">00</span>
+        <span class="time-label">Sekunden</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RUBBELKARTE -->
+  <section class="card">
+    <div class="eyebrow">Eine kleine Überraschung</div>
+    <h2 class="section-title">Dein Weihnachtslos</h2>
+    <p class="description">
+      Unter dem goldenen Feld wartet eine kleine Weihnachtsbotschaft
+      auf dich.
+    </p>
+
+    <div class="scratch-area">
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-message">
+          <small>DEINE WEIHNACHTSBOTSCHAFT</small>
+          <span id="scratchMessage">Frohe Weihnachten!</span>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="scratch-hint" id="scratchHint">
+        Rubble mit dem Finger über das Los.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. QUIZ -->
+  <section class="card" id="quizSection">
+    <div class="eyebrow">Teste dein Wissen</div>
+    <h2 class="section-title">Das Weihnachtsquiz</h2>
+    <p class="description">
+      Wie gut kennst du Weihnachten? Beantworte 15 Fragen und versuche,
+      möglichst viele Punkte zu sammeln.
+    </p>
+
+    <div id="quizStart">
+      <p class="description">Gib einen Spitznamen ein, bevor du startest.</p>
+      <input id="nickname" type="text" maxlength="18"
+             placeholder="Dein Spitzname" autocomplete="nickname">
+      <br>
+      <button id="startQuizButton" onclick="startQuiz()">Quiz starten</button>
+      <p class="description" id="playStatus"></p>
+    </div>
+
+    <div id="quizGame" class="hidden">
+      <div class="description" id="questionCounter">Frage 1 von 15</div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="quiz-question" id="questionText"></div>
+      <div class="answers" id="answerButtons"></div>
+      <div class="quiz-footer">
+        <span class="description" id="answerFeedback"></span>
+        <button id="nextButton" onclick="nextQuestion()" disabled>
+          Weiter
+        </button>
+      </div>
+    </div>
+
+    <div id="quizResult" class="result hidden">
+      <div class="eyebrow">Geschafft!</div>
+      <h3 class="section-title">Dein Ergebnis</h3>
+      <div class="result-score" id="finalScore">0 / 15</div>
+      <p class="description" id="resultMessage"></p>
+      <p class="description" id="saveStatus"></p>
+    </div>
+  </section>
+
+  <!-- 4. RANGLISTE -->
+  <section class="card">
+    <div class="eyebrow">Wer hat die meisten Punkte?</div>
+    <h2 class="section-title">Weihnachts-Rangliste</h2>
+    <p class="description">
+      Hier siehst du die besten Ergebnisse aller Teilnehmer.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="rank">Platz</th>
+          <th>Name</th>
+          <th>Punkte</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody">
+        <tr>
+          <td colspan="3">Die Rangliste wird geladen ...</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p id="leaderboardStatus">
+      Die Online-Rangliste kann nach der Verbindung mit der Datenbank
+      gemeinsam genutzt werden.
+    </p>
+    <button class="secondary-button" onclick="loadLeaderboard()">
+      Rangliste aktualisieren
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  Frohe Weihnachten und eine wunderschöne Festzeit.
+</footer>
+
+<script>
+/* SUPABASE - wird später gemeinsam eingerichtet */
+
+const SUPABASE_URL = "https://lofozxphdsvedimvedxz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_F6N4hmThhyLZZ3PpRtQ4FA_sbb3IrjT";
+const SUPABASE_TABLE = "christmas_scores";
+
+/* COUNTDOWN */
+
+function updateCountdown() {
+  const now = new Date();
+  const year = now.getFullYear();
+
+  const christmasStart = new Date(year, 11, 25, 0, 0, 0);
+  const nextChristmas = new Date(year + 1, 11, 25, 0, 0, 0);
+
+  let target;
+  let christmasIsHere = false;
+
+  if (now >= christmasStart) {
+    target = nextChristmas;
+    christmasIsHere = true;
+  } else {
+    target = christmasStart;
+  }
+
+  const heading = document.getElementById("countdownHeading");
+  const description = document.getElementById("countdownDescription");
+
+  if (christmasIsHere) {
+    heading.textContent = "Frohe Weihnachten!";
+    description.textContent =
+      "Weihnachten ist da! Der nächste Countdown beginnt am 1. Januar.";
+  } else {
+    heading.textContent = "Der Countdown läuft";
+    description.textContent = "Wie lange dauert es noch bis Weihnachten?";
+  }
+
+  const distance = Math.max(0, target.getTime() - now.getTime());
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* QUIZ-FRAGEN */
+
+const questions = [
+  {
+    q: "In welchem Ort wurde «Stille Nacht» erstmals aufgeführt?",
+    a: ["Wien", "Oberndorf bei Salzburg", "Innsbruck", "München"],
+    correct: 1
+  },
+  {
+    q: "Wer komponierte das Ballett «Der Nussknacker»?",
+    a: ["Mozart", "Beethoven", "Tschaikowski", "Vivaldi"],
+    correct: 2
+  },
+  {
+    q: "Was bedeutet das Wort Advent ursprünglich?",
+    a: ["Ankunft", "Licht", "Winter", "Geburt"],
+    correct: 0
+  },
+  {
+    q: "An welchem Datum ist in vielen Ländern der Boxing Day?",
+    a: ["24. Dezember", "25. Dezember", "26. Dezember", "31. Dezember"],
+    correct: 2
+  },
+  {
+    q: "Unter welcher Pflanze küsst man sich traditionell zu Weihnachten?",
+    a: ["Tanne", "Mistel", "Efeu", "Stechpalme"],
+    correct: 1
+  },
+  {
+    q: "Wie heisst die bekannte Gestalt, die in Teilen der Alpenregion den Samichlaus begleitet?",
+    a: ["Krampus", "Wichtel", "Yeti", "Kobold"],
+    correct: 0
+  },
+  {
+    q: "Aus welchem Land stammt der Weihnachtsstern ursprünglich?",
+    a: ["Kanada", "Mexiko", "Schweden", "Japan"],
+    correct: 1
+  },
+  {
+    q: "Welches christliche Fest wird am 6. Januar gefeiert?",
+    a: ["Pfingsten", "Allerheiligen", "Dreikönigstag", "Karfreitag"],
+    correct: 2
+  },
+  {
+    q: "Wie viele Weihnachtswichtel, die sogenannten Yule Lads, gibt es in Island?",
+    a: ["7", "9", "12", "13"],
+    correct: 3
+  },
+  {
+    q: "In welchem Land ist der Besuch der Heiligen Drei Könige am 6. Januar besonders wichtig?",
+    a: ["Spanien", "Australien", "Norwegen", "Japan"],
+    correct: 0
+  },
+  {
+    q: "Welches Fest wird in Schweden am 13. Dezember gefeiert?",
+    a: ["Mittsommer", "Luciafest", "Walpurgisnacht", "Erntedank"],
+    correct: 1
+  },
+  {
+    q: "Welches Land schenkt London traditionell den Weihnachtsbaum am Trafalgar Square?",
+    a: ["Dänemark", "Norwegen", "Finnland", "Island"],
+    correct: 1
+  },
+  {
+    q: "Aus welchem Land stammt der Panettone?",
+    a: ["Frankreich", "Italien", "Portugal", "Griechenland"],
+    correct: 1
+  },
+  {
+    q: "In welcher Stadt wurde Jesus laut der Weihnachtsgeschichte geboren?",
+    a: ["Jerusalem", "Nazareth", "Bethlehem", "Rom"],
+    correct: 2
+  },
+  {
+    q: "Welches Gewürz ist typisch für viele Lebkuchenrezepte?",
+    a: ["Ingwer", "Basilikum", "Rosmarin", "Dill"],
+    correct: 0
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = null;
+let playerNickname = "";
+
+const PLAYED_KEY = "christmasPlayed2026";
+const PLAYER_ID_KEY = "christmasPlayerId2026";
+
+function getPlayerId() {
+  let id = localStorage.getItem(PLAYER_ID_KEY);
+
+  if (!id) {
+    if (window.crypto && crypto.randomUUID) {
+      id = crypto.randomUUID();
+    } else {
+      id = "player-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2);
+    }
+
+    localStorage.setItem(PLAYER_ID_KEY, id);
+  }
+
+  return id;
+}
+
+function checkPreviousPlay() {
+  const alreadyPlayed = localStorage.getItem(PLAYED_KEY);
+
+  if (alreadyPlayed) {
+    document.getElementById("startQuizButton").disabled = true;
+    document.getElementById("playStatus").textContent =
+      "Auf diesem Gerät wurde das Quiz bereits gespielt.";
+  }
+}
+
+checkPreviousPlay();
+
+function startQuiz() {
+  if (localStorage.getItem(PLAYED_KEY)) {
+    alert("Auf diesem Gerät wurde das Quiz bereits gespielt.");
+    return;
+  }
+
+  const nicknameInput =
+    document.getElementById("nickname").value.trim();
+
+  if (!nicknameInput) {
+    alert("Bitte gib zuerst einen Spitznamen ein.");
+    return;
+  }
+
+  playerNickname = nicknameInput.slice(0, 18);
+  currentQuestion = 0;
+  score = 0;
+
+  document.getElementById("quizStart").classList.add("hidden");
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("quizGame").classList.remove("hidden");
+
+  showQuestion();
+}
+
+function showQuestion() {
+  selectedAnswer = null;
+
+  const question = questions[currentQuestion];
+
+  document.getElementById("questionCounter").textContent =
+    "Frage " + (currentQuestion + 1) + " von " + questions.length;
+
+  document.getElementById("questionText").textContent = question.q;
+
+  document.getElementById("progressBar").style.width =
+    ((currentQuestion) / questions.length * 100) + "%";
+
+  document.getElementById("answerFeedback").textContent = "";
+
+  const nextButton = document.getElementById("nextButton");
+  nextButton.disabled = true;
+  nextButton.textContent =
+    currentQuestion === questions.length - 1 ? "Ergebnis anzeigen" : "Weiter";
+
+  const answerButtons = document.getElementById("answerButtons");
+  answerButtons.innerHTML = "";
+
+  question.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent =
+      String.fromCharCode(65 + index) + ") " + answer;
+
+    button.onclick = () => selectAnswer(index, button);
+
+    answerButtons.appendChild(button);
+  });
+}
+
+function selectAnswer(index, button) {
+  if (selectedAnswer !== null) return;
+
+  selectedAnswer = index;
+
+  const question = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+
+    if (i === question.correct) {
+      b.classList.add("correct");
+    }
+
+    if (i === index && index !== question.correct) {
+      b.classList.add("wrong");
+    }
+  });
+
+  if (index === question.correct) {
+    score++;
+    document.getElementById("answerFeedback").textContent =
+      "Richtig! +1 Punkt";
+  } else {
+    document.getElementById("answerFeedback").textContent =
+      "Leider falsch.";
+  }
+
+  document.getElementById("nextButton").disabled = false;
+}
+
+function nextQuestion() {
+  if (selectedAnswer === null) return;
+
+  currentQuestion++;
+
+  if (currentQuestion >= questions.length) {
+    finishQuiz();
+  } else {
+    showQuestion();
+  }
+}
+
+async function finishQuiz() {
+  document.getElementById("quizGame").classList.add("hidden");
+  document.getElementById("quizResult").classList.remove("hidden");
+
+  document.getElementById("progressBar").style.width = "100%";
+  document.getElementById("finalScore").textContent =
+    score + " / " + questions.length;
+
+  let message = "";
+
+  if (score === 15) {
+    message = "Unglaublich! Du bist ein echter Weihnachtsprofi!";
+  } else if (score >= 12) {
+    message = "Sehr stark! Du kennst dich richtig gut aus.";
+  } else if (score >= 8) {
+    message = "Gut gemacht! Du hast einiges gewusst.";
+  } else if (score >= 4) {
+    message = "Nicht schlecht! Vielleicht klappt es nächstes Mal noch besser.";
+  } else {
+    message = "Ein guter Anfang! Weihnachten hat noch viele Geheimnisse.";
+  }
+
+  document.getElementById("resultMessage").textContent = message;
+
+  localStorage.setItem(PLAYED_KEY, "true");
+
+  document.getElementById("saveStatus").textContent =
+    "Dein Ergebnis wird gespeichert, sobald die Online-Rangliste verbunden ist.";
+
+  await submitScore();
+}
+
+/* SUPABASE-RANGLISTE */
+
+function supabaseIsConfigured() {
+  return Boolean(SUPABASE_URL && SUPABASE_KEY);
+}
+
+async function submitScore() {
+  if (!supabaseIsConfigured()) {
+    document.getElementById("saveStatus").textContent =
+      "Dein Ergebnis wurde noch nicht online gespeichert. Die Verbindung richten wir später gemeinsam ein.";
+    return;
+  }
+
+  const scoreData = {
+    player_id: getPlayerId(),
+    nickname: playerNickname,
+    score: score
+  };
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/" + SUPABASE_TABLE,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(scoreData)
+      }
+    );
+
+    if (response.ok) {
+      document.getElementById("saveStatus").textContent =
+        "Dein Ergebnis wurde in der Online-Rangliste gespeichert.";
+      await loadLeaderboard();
+    } else {
+      const errorText = await response.text();
+      console.error("Supabase Fehler:", errorText);
+
+      document.getElementById("saveStatus").textContent =
+        "Das Ergebnis konnte nicht gespeichert werden. Bitte versuche es später erneut.";
+    }
+  } catch (error) {
+    console.error(error);
+
+    document.getElementById("saveStatus").textContent =
+      "Die Verbindung zur Online-Rangliste ist fehlgeschlagen.";
+  }
+}
+
+async function loadLeaderboard() {
+  const body = document.getElementById("leaderboardBody");
+  const status = document.getElementById("leaderboardStatus");
+
+  if (!supabaseIsConfigured()) {
+    body.innerHTML =
+      '<tr><td colspan="3">Die Rangliste ist noch nicht verbunden.</td></tr>';
+
+    status.textContent =
+      "Die Online-Rangliste wird nach der gemeinsamen Supabase-Einrichtung verfügbar sein.";
+    return;
+  }
+
+  status.textContent = "Die Rangliste wird geladen ...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/" + SUPABASE_TABLE +
+      "?select=nickname,score,created_at&order=score.desc,created_at.asc&limit=20",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Rangliste konnte nicht geladen werden.");
+    }
+
+    const entries = await response.json();
+    body.innerHTML = "";
+
+    if (entries.length === 0) {
+      body.innerHTML =
+        '<tr><td colspan="3">Noch keine Ergebnisse vorhanden.</td></tr>';
+    } else {
+      entries.forEach((entry, index) => {
+        const row = document.createElement("tr");
+
+        const rank = document.createElement("td");
+        rank.className = "rank";
+        rank.textContent = index + 1;
+
+        const name = document.createElement("td");
+        name.textContent = entry.nickname;
+
+        const points = document.createElement("td");
+        points.textContent = entry.score + " / 15";
+
+        row.append(rank, name, points);
+        body.appendChild(row);
+      });
+    }
+
+    status.textContent = "Die gemeinsame Online-Rangliste ist aktuell.";
+  } catch (error) {
+    console.error(error);
+    body.innerHTML =
+      '<tr><td colspan="3">Die Rangliste konnte nicht geladen werden.</td></tr>';
+
+    status.textContent = "Bitte überprüfe später die Verbindung.";
+  }
+}
+
+loadLeaderboard();
+
+/* RUBBELKARTE */
+
+const scratchMessages = [
+  "Möge dein Zuhause voller Freude und Wärme sein.",
+  "Die schönsten Geschenke sind gemeinsame Momente.",
+  "Ein kleines Lächeln kann einen grossen Unterschied machen.",
+  "Ich wünsche dir eine zauberhafte Weihnachtszeit!",
+  "Möge das neue Jahr viele schöne Überraschungen bringen.",
+  "Geniesse die kleinen Dinge – sie machen das Leben besonders.",
+  "Frohe Weihnachten und ganz viel Glück!",
+  "Zeit mit lieben Menschen ist das schönste Geschenk.",
+  "Möge dein Herz so hell leuchten wie die Weihnachtslichter.",
+  "Ein neues Jahr voller Möglichkeiten wartet auf dich."
+];
+
+const SCRATCH_MESSAGE_KEY = "christmasScratchMessage2026";
+const SCRATCH_DONE_KEY = "christmasScratchDone2026";
+
+const scratchCanvas = document.getElementById("scratchCanvas");
+const scratchContext = scratchCanvas.getContext("2d");
+const scratchCard = document.getElementById("scratchCard");
+
+let isScratching = false;
+let scratchFinished = false;
+
+function getScratchMessage() {
+  let saved = localStorage.getItem(SCRATCH_MESSAGE_KEY);
+
+  if (saved === null) {
+    saved = scratchMessages[
+      Math.floor(Math.random() * scratchMessages.length)
+    ];
+
+    localStorage.setItem(SCRATCH_MESSAGE_KEY, saved);
+  }
+
+  return saved;
+}
+
+document.getElementById("scratchMessage").textContent =
+  getScratchMessage();
+
+function setupScratchCanvas() {
+  const rect = scratchCard.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  scratchCanvas.width = Math.round(rect.width * ratio);
+  scratchCanvas.height = Math.round(rect.height * ratio);
+
+  scratchContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+  scratchContext.globalCompositeOperation = "source-over";
+
+  const gradient = scratchContext.createLinearGradient(
+    0, 0, rect.width, rect.height
+  );
+
+  gradient.addColorStop(0, "#f5e5b6");
+  gradient.addColorStop(.5, "#d7b56e");
+  gradient.addColorStop(1, "#f2d995");
+
+  scratchContext.fillStyle = gradient;
+  scratchContext.fillRect(0, 0, rect.width, rect.height);
+
+  scratchContext.fillStyle = "#705528";
+  scratchContext.font = "bold 17px Arial";
+  scratchContext.textAlign = "center";
+  scratchContext.fillText(
+    "WEIHNACHTSLOS",
+    rect.width / 2,
+    rect.height / 2 - 5
+  );
+
+  scratchContext.font = "12px Arial";
+  scratchContext.fillText(
+    "RUBBLE MICH FREI",
+    rect.width / 2,
+    rect.height / 2 + 22
+  );
+
+  scratchContext.globalCompositeOperation = "destination-out";
+
+  if (localStorage.getItem(SCRATCH_DONE_KEY) === "true") {
+    scratchFinished = true;
+    scratchCanvas.classList.add("hidden");
+    document.getElementById("scratchHint").textContent =
+      "Deine Weihnachtsbotschaft wurde bereits freigerubbelt.";
+  }
+}
+
+function scratchAt(event) {
+  if (!isScratching || scratchFinished) return;
+
+  const rect = scratchCanvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  scratchContext.beginPath();
+  scratchContext.arc(x, y, 19, 0, Math.PI * 2);
+  scratchContext.fill();
+
+  checkScratchProgress();
+}
+
+function checkScratchProgress() {
+  const width = scratchCanvas.width;
+  const height = scratchCanvas.height;
+
+  const pixels = scratchContext.getImageData(
+    0, 0, width, height
+  ).data;
+
+  let transparent = 0;
+  const total = pixels.length / 4;
+  const step = 20;
+
+  for (let i = 3; i < pixels.length; i += 4 * step) {
+    if (pixels[i] < 100) transparent++;
+  }
+
+  const checked = Math.ceil(total / step);
+  const percentage = transparent / checked;
+
+  if (percentage > 0.48) {
+    finishScratch();
+  }
+}
+
+function finishScratch() {
+  if (scratchFinished) return;
+
+  scratchFinished = true;
+  localStorage.setItem(SCRATCH_DONE_KEY, "true");
+
+  scratchContext.clearRect(
+    0, 0, scratchCanvas.width, scratchCanvas.height
+  );
+
+  scratchCanvas.classList.add("hidden");
+
+  document.getElementById("scratchHint").textContent =
+    "Deine Weihnachtsbotschaft ist freigelegt. Frohe Weihnachten!";
+}
+
+scratchCanvas.addEventListener("pointerdown", (event) => {
+  if (scratchFinished) return;
+
+  isScratching = true;
+
+  if (scratchCanvas.setPointerCapture) {
+    scratchCanvas.setPointerCapture(event.pointerId);
+  }
+
+  scratchAt(event);
+});
+
+scratchCanvas.addEventListener("pointermove", scratchAt);
+
+scratchCanvas.addEventListener("pointerup", () => {
+  isScratching = false;
+});
+
+scratchCanvas.addEventListener("pointercancel", () => {
+  isScratching = false;
+});
+
+setupScratchCanvas();
+
+window.addEventListener("resize", () => {
+  if (!scratchFinished) {
+    setupScratchCanvas();
+  }
+});
+</script>
+
+</body>
+</html>
