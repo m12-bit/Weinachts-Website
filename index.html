@@ -874,7 +874,7 @@ async function loadLeaderboard() {
   try {
     const response = await fetch(
       SUPABASE_URL + "/rest/v1/" + SUPABASE_TABLE +
-      "?select=nickname,score,created_at&order=score.desc,created_at.asc&limit=20",
+      "?select=nickname,score,created_at&order=score.desc,created_at.asc&limit=1000",
       {
         headers: {
           "apikey": SUPABASE_KEY,
